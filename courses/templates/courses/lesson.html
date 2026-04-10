@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ lesson.title }}</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.video-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+video {
+    width: 100%;
+    border-radius: 5px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    gap: 10px;
+}
+
+button, select {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover, select:hover {
+    background-color: #0056b3;
+}
+
+input[type="range"] {
+    flex: 1;
+    cursor: pointer;
+}
+
+.lesson-info {
+    margin-top: 10px;
+}
+
+a.back {
+    display: inline-block;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a.back:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<h2>{{ lesson.title }}</h2>
+
+<div class="video-container">
+    <video id="videoPlayer" preload="metadata">
+        <source src="{{ lesson.video.url }}" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <div class="controls">
+        <button id="playPause">Play</button>
+        <input type="range" id="seekBar" value="0" min="0" max="100">
+        <select id="speedControl">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+            <option value="8">8x</option>
+            <option value="20">20x</option>
+        </select>
+    </div>
+
+    <div class="lesson-info">
+        {% if lesson.description %}
+        <p>{{ lesson.description }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{% url 'course_detail' lesson.module.course.id %}" class="back">← Back to Course</a>
+
+<script>
+const video = document.getElementById('videoPlayer');
+const playBtn = document.getElementById('playPause');
+const seekBar = document.getElementById('seekBar');
+const speedControl = document.getElementById('speedControl');
+
+// Play / Pause
+playBtn.addEventListener('click', () => {
+    if(video.paused) {
+        video.play();
+        playBtn.textContent = 'Pause';
+    } else {
+        video.pause();
+        playBtn.textContent = 'Play';
+    }
+});
+
+// Update seek bar as video plays
+video.addEventListener('timeupdate', () => {
+    const value = (video.currentTime / video.duration) * 100;
+    seekBar.value = value || 0;
+});
+
+// Seek video
+seekBar.addEventListener('input', () => {
+    video.currentTime = (seekBar.value / 100) * video.duration;
+});
+
+// Change speed
+speedControl.addEventListener('change', () => {
+    video.playbackRate = speedControl.value;
+});
+</script>
+
+</body>
+</html>

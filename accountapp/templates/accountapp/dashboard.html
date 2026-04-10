@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Page</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .left {
+    flex: 1;
+    padding: 20px;
+  }
+
+  .right img {
+    width: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  a {
+    text-decoration: none;
+    color: blue;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  /* 👇 YEH MAIN FIX HAI */
+  .details {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-left: 4px solid #007bff;
+  }
+
+  .details p {
+    margin: 10px 0;
+    font-size: 16px;
+  }
+
+  .details strong {
+    display: inline-block;
+    width: 90px;
+    color: #333;
+  }
+</style>
+  </head>
+
+  <body>
+    <div class="header">
+      <div class="left">
+        <h2>
+          <a href="/profile/">Welcome {{ profile.name }}</a>
+        </h2>
+
+        <h3><a href="/courses">Explore Our Courses</a></h3>
+
+        <div class="details">
+          <p><strong>Bio:</strong> {{ profile.bio }}</p>
+          <p><strong>Location:</strong> {{ profile.location }}</p>
+          <p><strong>Mobile:</strong> {{ profile.mobile_number }}</p>
+        </div>
+      </div>
+
+      <div class="right">
+        {% if profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" />
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

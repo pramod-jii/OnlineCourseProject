@@ -1,0 +1,18 @@
+{% extends 'base.html' %} {% block content %}
+
+<h2>My Courses</h2>
+
+{% for item in course_data %}
+<div style="border: 1px solid black; padding: 10px; margin: 10px">
+  <h3>{{ item.course.title }}</h3>
+
+  <!-- Progress Bar -->
+  <div style="width: 200px; background: #eee">
+    <div style="width: {{ item.progress }}%; background: green; color: white;">
+      {{ item.progress|floatformat:0 }}%
+    </div>
+  </div>
+
+  <a href="{% url 'course_detail' item.course.id %}"> Continue </a>
+</div>
+{% endfor %} {% endblock %}

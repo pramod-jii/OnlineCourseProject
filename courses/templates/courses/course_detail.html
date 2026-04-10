@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #333;
+        }
+
+        p {
+            margin: 5px 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .module {
+            background-color: #fff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .lesson {
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h2>{{ course.title }} </h2>
+    <p>{{ course.description }} ||  Average Rating: {{ avg_rating|default:"No ratings yet" }}</p>
+
+    {% for module in course.modules.all %}
+    <div class="module">
+        <h3>{{ module.title }} </h3>
+            <h3></h3>
+
+
+        {% for lesson in module.lessons.all %}
+        <p class="lesson">
+            <a href="{% url 'lesson_view' lesson.id %}">{{ lesson.title }}</a>
+        </p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+
+
+
+    <!-- course_detail.html -->
+
+        <h3>Rate this Course</h3>
+
+        <form method="POST" action="{% url 'add_rating' course.id %}">
+            {% csrf_token %}
+
+            <select name="rating">
+                <option value="1">⭐ 1</option>
+                <option value="2">⭐⭐ 2</option>
+                <option value="3">⭐⭐⭐ 3</option>
+                <option value="4">⭐⭐⭐⭐ 4</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+</body>
+</html>
